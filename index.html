@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 LOBO DAS RIFAS - Funil Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000, #1a1a1a, #333333);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            background: rgba(0,0,0,0.9);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            padding: 12px 20px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #FFD700, #FF6B00);
+            transform: scale(1.05);
+        }
+
+        .nav-btn:hover {
+            background: #555;
+        }
+
+        /* Common Styles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #FFD700;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .card {
+            background: linear-gradient(135deg, #222, #333);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF0000, #FF6B00);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255,0,0,0.4);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-align: center;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.5rem;
+        }
+
+        /* Thank You Page */
+        .thank-you {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .thank-you h1 {
+            font-size: 4rem;
+            color: #FFD700;
+            margin-bottom: 30px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #fff, 0 0 30px #FFD700, 0 0 40px #FFD700; }
+            to { text-shadow: 0 0 30px #fff, 0 0 40px #FFD700, 0 0 50px #FFD700; }
+        }
+
+        /* Sales Page */
+        .sales-hero {
+            background: linear-gradient(135deg, #FFD700, #FF6B00, #FF0000);
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .sales-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .sales-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-placeholder {
+            background: #000;
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            padding: 100px 20px;
+            margin: 40px 0;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #333, #111);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .module-price {
+            color: #FF0000;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Member Area */
+        .member-nav {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .member-nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .member-nav a {
+            color: #FFD700;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: #333;
+            transition: all 0.3s ease;
+        }
+
+        .member-nav a:hover {
+            background: #555;
+        }
+
+        .module-content {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: #333;
+            height: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #FFD700, #FF6B00);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Email Templates */
+        .email-template {
+            background: #fff;
+            color: #000;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .email-header {
+            text-align: center;
+            border-bottom: 3px solid #FFD700;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .email-cta {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: #222;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #FFD700;
+        }
+
+        .testimonial-author {
+            color: #FFD700;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: #FFD700;
+            color: #000;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #FF0000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .nav-btn {
+                font-size: 12px;
+                padding: 8px 15px;
+            }
+            
+            .price {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Timer */
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .timer-item {
+            background: #FF0000;
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .timer-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showPage('thankyou')">1. Obrigado</button>
+            <button class="nav-btn" onclick="showPage('emails')">2. E-mails</button>
+            <button class="nav-btn" onclick="showPage('sales')">3. Vendas</button>
+            <button class="nav-btn" onclick="showPage('checkout')">4. Checkout</button>
+            <button class="nav-btn" onclick="showPage('members')">5. Membros</button>
+            <button class="nav-btn" onclick="showPage('upsells')">6. Upsells</button>
+        </div>
+    </nav>
+
+    <!-- 1. PÁGINA DE OBRIGADO -->
+    <div id="thankyou" class="page active">
+        <div class="thank-you">
+            <h1>🎉 PARABÉNS!</h1>
+            <h2 style="color: #FF6B00; margin-bottom: 30px;">OS SEGREDOS ESTÃO NO SEU EMAIL!</h2>
+            
+            <div class="card" style="max-width: 600px; margin: 0 auto;">
+                <h3 style="color: #FFD700; margin-bottom: 20px;">✅ O QUE VOCÊ DEVE FAZER AGORA:</h3>
+                <div style="text-align: left;">
+                    <p><strong>1.</strong> Verifique sua caixa de entrada (e spam também)</p>
+                    <p><strong>2.</strong> Abra o email "🔥 SEUS SEGREDOS CHEGARAM!"</p>
+                    <p><strong>3.</strong> Salve meu contato para não perder nenhuma dica</p>
+                    <p><strong>4.</strong> Assista ao vídeo de boas-vindas AGORA</p>
+                </div>
+            </div>
+
+            <div style="margin: 40px 0;">
+                <h3 style="color: #FFD700;">🎬 ASSISTA AGORA - VÍDEO EXCLUSIVO:</h3>
+                <div class="video-placeholder">
+                    📹 "OS 3 MAIORES ERROS QUE IMPEDEM VOCÊ DE GANHAR"<br>
+                    <span style="color: #FFD700;">Duração: 15 minutos</span>
+                </div>
+                <button class="btn-primary" onclick="playVideo()">▶️ ASSISTIR AGORA</button>
+            </div>
+
+            <div class="testimonial">
+                <p>"Recebi os segredos ontem e já ganhei R$ 5.000 hoje! O Lobo é demais!"</p>
+                <div class="testimonial-author">- Carlos, 34 anos</div>
+            </div>
+
+            <div style="margin-top: 50px;">
+                <h3 style="color: #FF0000;">📱 ME SIGA NAS REDES:</h3>
+                <div style="margin: 20px 0;">
+                    <a href="#" class="btn-primary" style="margin: 10px;">📷 Instagram</a>
+                    <a href="#" class="btn-primary" style="margin: 10px;">📺 YouTube</a>
+                    <a href="#" class="btn-primary" style="margin: 10px;">💬 WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SEQUÊNCIA DE E-MAILS -->
+    <div id="emails" class="page">
+        <div class="container" style="padding-top: 80px;">
+            <h1 class="section-title">📧 SEQUÊNCIA DE E-MAILS</h1>
+            
+            <div class="card">
+                <h3>EMAIL 1 - ENTREGA IMEDIATA (0h)</h3>
+                <div class="email-template" style="margin: 20px 0;">
+                    <div class="email-header">
+                        <h2 style="color: #FF0000;">🔥 SEUS SEGREDOS CHEGARAM! + Bônus surpresa</h2>
+                    </div>
+                    <p>Olá <strong>[NOME]</strong>,</p>
+                    <p><strong>PARABÉNS!</strong> Você acaba de ter acesso aos mesmos segredos que me fizeram ganhar R$ 2.3 MILHÕES em rifas!</p>
+                    
+                    <div style="background: #FFD700; color: #000; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <h3>🎁 SEUS BÔNUS EXCLUSIVOS:</h3>
+                        <p>✅ Os 7 Segredos do Lobo (PDF)<br>
+                        ✅ Lista dos 50 números mais sorteados<br>
+                        ✅ Calculadora de probabilidades<br>
+                        ✅ Acesso ao grupo VIP do Telegram</p>
+                    </div>
+
+                    <div class="email-cta">
+                        <a href="#" class="btn-primary">📥 BAIXAR AGORA</a>
+                    </div>
+
+                    <p>Nos próximos dias, vou te enviar estratégias ainda mais poderosas...</p>
+                    
+                    <p>Para o seu sucesso,<br><strong>🐺 Lobo das Rifas</strong></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>EMAIL 2 - PROVA SOCIAL (24h)</h3>
+                <div class="email-template">
+                    <div class="email-header">
+                        <h2 style="color: #FF0000;">Maria ganhou R$ 250.000 ontem à noite!</h2>
+                    </div>
+                    <p>Fala, <strong>[NOME]</strong>!</p>
+                    <p>Você precisa ver isso... A Maria, de apenas 28 anos, seguiu EXATAMENTE o que eu ensinei e ontem ganhou R$ 250.000!</p>
+                    
+                    <div class="testimonial" style="background: #f0f0f0; color: #000;">
+                        <p><em>"Eu não acreditava que era possível, mas o método do Lobo realmente funciona! Ganhei mais em uma noite do que em um ano de trabalho!"</em></p>
+                        <div style="color: #FF0000; font-weight: bold;">- Maria Santos, 28 anos</div>
+                    </div>
+
+                    <p>E ela não é a única... Veja mais casos:</p>
+                    <div class="email-cta">
+                        <a href="#" class="btn-primary">👀 VER MAIS CASES</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>EMAIL 3-7 - OUTROS E-MAILS DA SEQUÊNCIA</h3>
+                <p>Os demais emails seguem a mesma estrutura, focando em:</p>
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li><strong>Email 3:</strong> Educação sobre rifas e desmistificação</li>
+                    <li><strong>Email 4:</strong> Criação de escassez e urgência</li>
+                    <li><strong>Email 5:</strong> Resposta a objeções comuns</li>
+                    <li><strong>Email 6:</strong> História pessoal e conexão emocional</li>
+                    <li><strong>Email 7:</strong> Oferta principal com desconto limitado</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. PÁGINA DE VENDAS -->
+    <div id="sales" class="page">
+        <div class="sales-hero">
+            <div class="sales-hero-content">
+                <h1 style="font-size: 4rem; margin-bottom: 20px;">🐺 MÉTODO LOBO MILIONÁRIO</h1>
+                <h2 style="font-size: 2rem;">O ÚNICO SISTEMA QUE TRANSFORMA QUALQUER PESSOA EM UM MAGNATA DAS RIFAS</h2>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="video-placeholder">
+                🎬 VÍDEO DE VENDAS (45 MINUTOS)<br>
+                "Como ganhei R$ 2.3 milhões e como você pode fazer o mesmo"
+            </div>
+
+            <h2 class="section-title">💎 O QUE INCLUI NO TREINAMENTO:</h2>
+            
+            <div class="modules-grid">
+                <div class="module-card">
+                    <h3 style="color: #FFD700;">🎯 MÓDULO 1: MINDSET MILIONÁRIO</h3>
+                    <p>Psicologia do ganhador e mentalidade de abundância</p>
+                    <div class="module-price">Valor: R$ 497</div>
+                </div>
+                <div class="module-card">
+                    <h3 style="color: #FFD700;">🎯 MÓDULO 2: MATEMÁTICA DAS RIFAS</h3>
+                    <p>Cálculos de probabilidade e análise estatística</p>
+                    <div class="module-price">Valor: R$ 697</div>
+                </div>
+                <div class="module-card">
+                    <h3 style="color: #FFD700;">🎯 MÓDULO 3: ESTRATÉGIAS SECRETAS</h3>
+                    <p>Os 12 padrões que descobri em 3 anos de análise</p>
+                    <div class="module-price">Valor: R$ 997</div>
+                </div>
+                <div class="module-card">
+                    <h3 style="color: #FFD700;">🎯 MÓDULO 4: GESTÃO DE BANCA</h3>
+                    <p>Como nunca quebrar e sempre multiplicar</p>
+                    <div class="module-price">Valor: R$ 397</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 50px 0;">
+                <div class="price-old">De: R$ 7.675</div>
+                <div class="price">Por apenas: R$ 1.997</div>
+                <p style="font-size: 1.2rem; margin: 20px 0;">OU 12x de R$ 197 no cartão</p>
+                
+                <div class="timer">
+                    <div class="timer-item">
+                        <span class="timer-number" id="sales-hours">23</span>
+                        <span class="timer-label">Horas</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-number" id="sales-minutes">59</span>
+                        <span class="timer-label">Min</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-number" id="sales-seconds">59</span>
+                        <span class="timer-label">Seg</span>
+                    </div>
+                </div>
+
+                <a href="#" class="btn-primary" style="font-size: 1.5rem; padding: 25px 50px;" onclick="showPage('checkout')">
+                    🚀 QUERO SER UM LOBO MILIONÁRIO AGORA!
+                </a>
+            </div>
+
+            <div style="text-align: center; margin: 40px 0;">
+                <h3 style="color: #FFD700;">🛡️ GARANTIA BLINDADA DE 30 DIAS</h3>
+                <p>"Se você não ganhar pelo menos R$ 5.000 nos primeiros 30 dias, eu devolvo TODO seu dinheiro + pago R$ 500 pelo seu tempo!"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. PÁGINA DE CHECKOUT -->
+    <div id="checkout" class="page">
+        <div class="container" style="padding-top: 80px;">
+            <h1 class="section-title">💳 FINALIZAR PEDIDO</h1>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px;">
+                <div class="card">
+                    <h3 style="color: #FFD700;">📋 RESUMO DO PEDIDO</h3>
+                    <div style="border-bottom: 2px solid #333; padding: 20px 0; margin: 20px 0;">
+                        <p><strong>Método Lobo Milionário - Curso Completo</strong></p>
+                        <p>✅ 5 Módulos + Bônus Exclusivos</p>
+                        <p>✅ Acesso vitalício</p>
+                        <p>✅ Certificado de conclusão</p>
+                        <p>✅ Suporte direto</p>
+                    </div>
+                    
+                    <div style="text-align: center;">
+                        <div class="price-old">De: R$ 7.675</div>
+                        <div class="price">R$ 1.997</div>
+                        <p style="color: #00FF00; font-weight: bold;">ECONOMIA: R$ 5.678</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: #FFD700;">💳 DADOS DE PAGAMENTO</h3>
+                    <form style="margin-top: 20px;">
+                        <input type="text" placeholder="Nome completo" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 5px; border: none;">
+                        <input type="email" placeholder="Email" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 5px; border: none;">
+                        <input type="tel" placeholder="Telefone/WhatsApp" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 5px; border: none;">
+                        <input type="text" placeholder="CPF" style="width: 100%; padding: 15px; margin: 10px 0; border-radius: 5px; border: none;">
+                        
+                        <h4 style="color: #FFD700; margin: 20px 0;">Forma de Pagamento:</h4>
+                        <label style="display: block; margin: 10px 0; cursor: pointer;">
+                            <input type="radio" name="payment" value="pix" checked style="margin-right: 10px;">
+                            💳 PIX - À vista com 10% desconto (R$ 1.797)
+                        </label>
+                        <label style="display: block; margin: 10px 0; cursor: pointer;">
+                            <input type="radio" name="payment" value="card" style="margin-right: 10px;">
+                            💳 Cartão de Crédito - 12x de R$ 197
+                        </label>
+                        
+                        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px; font-size: 1.3rem;" onclick="processPayment()">
+                            🔒 FINALIZAR COMPRA SEGURA
+                        </button>
+                    </form>
+                    
+                    <div style="text-align: center; margin-top: 20px; font-size: 0.9rem; color: #999;">
+                        🔒 Compra 100% segura • SSL 256 bits<br>
+                        🛡️ Garantia de 30 dias • Suporte 24/7
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>"Comprei ontem e já estou aplicando os métodos. Sensacional!"</p>
+                <div class="testimonial-author">- Roberto Silva, São Paulo</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ÁREA DE MEMBROS -->
+    <div id="members" class="page">
+        <div class="container" style="padding-top: 80px;">
+            <h1 class="section-title">🎓 ÁREA DE MEMBROS</h1>
+            
+            <div class="card">
+                <h2 style="color: #FFD700;">Bem-vindo, FUTURO MILIONÁRIO! 🐺</h2>
+                <p>Parabéns por dar o primeiro passo rumo à sua independência financeira!</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%"></div>
+                </div>
+                <p><strong>Progresso do curso: 25% concluído</strong></p>
+            </div>
+
+            <div class="member-nav">
+                <ul>
+                    <li><a href="#" onclick="showModule(1)">📚 Módulo 1: Mindset</a></li>
+                    <li><a href="#" onclick="showModule(2)">🔢 Módulo 2: Matemática</a></li>
+                    <li><a href="#" onclick="showModule(3)">🎯 Módulo 3: Estratégias</a></li>
+                    <li><a href="#" onclick="showModule(4)">💰 Módulo 4: Gestão</a></li>
+                    <li><a href="#" onclick="showModule(5)">🏆 Módulo 5: VIP</a></li>
+                </ul>
+            </div>
+
+            <div class="module-content">
+                <h3 style="color: #FFD700;">📚 MÓDULO 1: MINDSET MILIONÁRIO</h3>
+                <div style="margin: 20px 0;">
+                    <h4>Aulas do Módulo:</h4>
+                    <div style="margin: 10px 0;">
+                        <span style="color: #00FF00;">✅</span> Aula 1: A Mentalidade do Vencedor (25 min)
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <span style="color: #FFD700;">▶️</span> Aula 2: Como Lidar com Perdas (30 min)
+                    </div>
+                    <div style="margin: 10px 0;">
+                        <span style="color: #999;">🔒</span> Aula 3: Abundância vs Escassez (35 min)
+                    </div>
+                </div>
+                
+                <div class="video-placeholder">
+                    🎬 AULA 2: COMO LIDAR COM PERDAS<br>
+                    Duração: 30 minutos
+                </div>
+                
+                <button class="btn-primary">▶️ ASSISTIR AULA</button>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #FFD700;">🎁 BÔNUS EXCLUSIVOS:</h3>
+                <div style="margin: 20px 0;">
+                    <p>📥 <a href="#" style="color: #FFD700;">Planilha Mágica de Controle</a></p>
+                    <p>📊 <a href="#" style="color: #FFD700;">Calculadora de Probabilidades</a></p>
+                    <p>📋 <a href="#" style="color: #FFD700;">Lista dos 50 Números Quentes</a></p>
+                    <p>👥 <a href="#" style="color: #FFD700;">Grupo VIP do Telegram</a></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #FFD700;">📈 SEUS RESULTADOS:</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">R$ 0</div>
+                        <p>Ganhos Totais</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0</div>
+                        <p>Rifas Participadas</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">0%</div>
+                        <p>Taxa de Acerto</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">25%</div>
+                        <p>Curso Concluído</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p>"A área de membros é incrível! Conteúdo organizado e suporte rápido. Já estou vendo resultados!"</p>
+                <div class="testimonial-author">- Ana Maria, Rio de Janeiro</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. UPSELLS -->
+    <div id="upsells" class="page">
+        <div class="container" style="padding-top: 80px;">
+            <h1 class="section-title">🚀 ACELERE SEUS RESULTADOS</h1>
+            
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="color: #FFD700; font-size: 2.5rem;">OFERTA ESPECIAL EXCLUSIVA!</h2>
+                <p style="font-size: 1.3rem;">Disponível apenas para alunos do Método Lobo Milionário</p>
+            </div>
+
+            <!-- UPSELL 1 -->
+            <div class="card">
+                <h3 style="color: #FFD700; font-size: 2rem; text-align: center;">🔥 UPSELL 1: LOBO INNER CIRCLE</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <h4 style="color: #FF6B00;">O QUE VOCÊ GANHA:</h4>
+                        <ul style="margin: 20px 0; padding-left: 20px;">
+                            <li>🎯 Mentoria em grupo MENSAL comigo</li>
+                            <li>💎 Acesso às rifas EXCLUSIVAS do Lobo</li>
+                            <li>🏆 Prêmios de R$ 100.000 a R$ 1.000.000</li>
+                            <li>👥 Networking com outros milionários</li>
+                            <li>📱 WhatsApp direto comigo</li>
+                            <li>🎪 Eventos presenciais VIP</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="price-old">De: R$ 997/mês</div>
+                        <div class="price">R$ 497/mês</div>
+                        <p style="color: #00FF00; font-weight: bold;">ECONOMIA: R$ 6.000/ano</p>
+                        <button class="btn-primary" style="margin-top: 20px;">💎 QUERO SER INNER CIRCLE</button>
+                        <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Cancele quando quiser</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPSELL 2 -->
+            <div class="card">
+                <h3 style="color: #FFD700; font-size: 2rem; text-align: center;">🤖 UPSELL 2: SISTEMA AUTOMÁTICO</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <h4 style="color: #FF6B00;">TECNOLOGIA DE PONTA:</h4>
+                        <ul style="margin: 20px 0; padding-left: 20px;">
+                            <li>🤖 Bot que aposta automaticamente por você</li>
+                            <li>🎯 IA que seleciona os melhores números</li>
+                            <li>💰 Gestão inteligente de banca</li>
+                            <li>📊 Relatórios detalhados em tempo real</li>
+                            <li>🔔 Notificações de oportunidades</li>
+                            <li>⚡ Funciona 24/7 mesmo dormindo</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="price-old">De: R$ 4.997</div>
+                        <div class="price">R$ 2.997</div>
+                        <p style="color: #00FF00; font-weight: bold;">ECONOMIA: R$ 2.000</p>
+                        <button class="btn-primary" style="margin-top: 20px;">🤖 QUERO O SISTEMA</button>
+                        <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Pagamento único</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPSELL 3 -->
+            <div class="card">
+                <h3 style="color: #FFD700; font-size: 2rem; text-align: center;">🏢 UPSELL 3: FRANQUIA LOBO</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <h4 style="color: #FF6B00;">SEJA UM REPRESENTANTE OFICIAL:</h4>
+                        <ul style="margin: 20px 0; padding-left: 20px;">
+                            <li>🏢 Franquia oficial do Lobo das Rifas</li>
+                            <li>💼 Ganhe 30% de comissão nas vendas</li>
+                            <li>📍 Território exclusivo para atuação</li>
+                            <li>📚 Treinamento completo de vendas</li>
+                            <li>🎯 Material de marketing profissional</li>
+                            <li>💰 Potencial de R$ 50.000/mês</li>
+                        </ul>
+                    </div>
+                    <div style="text-align: center;">
+                        <div class="price-old">De: R$ 29.997</div>
+                        <div class="price">R$ 19.997</div>
+                        <p style="color: #00FF00; font-weight: bold;">ECONOMIA: R$ 10.000</p>
+                        <button class="btn-primary" style="margin-top: 20px;">🏢 QUERO A FRANQUIA</button>
+                        <p style="font-size: 0.9rem; color: #999; margin-top: 10px;">Investimento único</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMER DE URGÊNCIA -->
+            <div style="text-align: center; margin: 50px 0;">
+                <h3 style="color: #FF0000; font-size: 2rem;">⏰ OFERTAS EXPIRAM EM:</h3>
+                <div class="timer">
+                    <div class="timer-item">
+                        <span class="timer-number" id="upsell-hours">02</span>
+                        <span class="timer-label">Horas</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-number" id="upsell-minutes">30</span>
+                        <span class="timer-label">Min</span>
+                    </div>
+                    <div class="timer-item">
+                        <span class="timer-number" id="upsell-seconds">45</span>
+                        <span class="timer-label">Seg</span>
+                    </div>
+                </div>
+                <p style="color: #FF0000; font-weight: bold;">Após esse prazo, os preços voltam ao normal!</p>
+            </div>
+
+            <div class="testimonial">
+                <p>"Contratei o Inner Circle e em 2 meses já recuperei o investimento. Vale muito a pena!"</p>
+                <div class="testimonial-author">- Pedro Santos, Brasília</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Video play simulation
+        function playVideo() {
+            alert('🎬 Vídeo iniciado! (Simulação)\n\nEste seria o player de vídeo real com o conteúdo exclusivo.');
+        }
+
+        // Module selection
+        function showModule(moduleNumber) {
+            document.querySelector('.module-content h3').textContent = `📚 MÓDULO ${moduleNumber}: EM CONSTRUÇÃO`;
+            document.querySelector('.video-placeholder').innerHTML = `🎬 MÓDULO ${moduleNumber} - AULA 1<br>Carregando conteúdo...`;
+        }
+
+        // Payment processing simulation
+        function processPayment() {
+            event.preventDefault();
+            const button = event.target;
+            button.innerHTML = '<span class="loading"></span> PROCESSANDO...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                alert('🎉 PAGAMENTO APROVADO!\n\nParabéns! Você agora é um aluno do Método Lobo Milionário.\n\nVerifique seu email com os dados de acesso.');
+                button.innerHTML = '✅ PAGAMENTO APROVADO!';
+                button.style.background = '#28a745';
+                
+                // Simulate redirect to members area
+                setTimeout(() => {
+                    showPage('members');
+                }, 2000);
+            }, 3000);
+        }
+
+        // Multiple timers
+        let salesTimer = 86399; // 23:59:59
+        let upsellTimer = 9045; // 02:30:45
+
+        function updateTimers() {
+            // Sales page timer
+            const salesHours = Math.floor(salesTimer / 3600);
+            const salesMinutes = Math.floor((salesTimer % 3600) / 60);
+            const salesSeconds = salesTimer % 60;
+
+            if (document.getElementById('sales-hours')) {
+                document.getElementById('sales-hours').textContent = salesHours.toString().padStart(2, '0');
+                document.getElementById('sales-minutes').textContent = salesMinutes.toString().padStart(2, '0');
+                document.getElementById('sales-seconds').textContent = salesSeconds.toString().padStart(2, '0');
+            }
+
+            // Upsell timer
+            const upsellHours = Math.floor(upsellTimer / 3600);
+            const upsellMinutes = Math.floor((upsellTimer % 3600) / 60);
+            const upsellSecs = upsellTimer % 60;
+
+            if (document.getElementById('upsell-hours')) {
+                document.getElementById('upsell-hours').textContent = upsellHours.toString().padStart(2, '0');
+                document.getElementById('upsell-minutes').textContent = upsellMinutes.toString().padStart(2, '0');
+                document.getElementById('upsell-seconds').textContent = upsellSecs.toString().padStart(2, '0');
+            }
+
+            // Decrement timers
+            if (salesTimer > 0) salesTimer--;
+            if (upsellTimer > 0) upsellTimer--;
+        }
+
+        setInterval(updateTimers, 1000);
+        updateTimers();
+
+        // Progress bar animation
+        function animateProgress() {
+            const progressBar = document.querySelector('.progress-fill');
+            if (progressBar) {
+                let width = 0;
+                const interval = setInterval(() => {
+                    if (width >= 25) {
+                        clearInterval(interval);
+                    } else {
+                        width++;
+                        progressBar.style.width = width + '%';
+                    }
+                }, 50);
+            }
+        }
+
+        // Initialize animations when members page is shown
+        const originalShowPage = showPage;
+        showPage = function(pageId) {
+            originalShowPage.call(this, pageId);
+            if (pageId === 'members') {
+                setTimeout(animateProgress, 500);
+            }
+        };
+
+        // Simulate live updates
+        function simulateLiveUpdates() {
+            // Update member stats randomly
+            const statsNumbers = document.querySelectorAll('.stat-number');
+            if (statsNumbers.length > 0 && Math.random() < 0.1) {
+                // Sometimes update the gains
+                const gainsElement = statsNumbers[0];
+                const currentValue = parseInt(gainsElement.textContent.replace('R$ ', '').replace('.', '')) || 0;
+                const newValue = currentValue + Math.floor(Math.random() * 1000);
+                gainsElement.textContent = `R$ ${newValue.toLocaleString('pt-BR')}`;
+            }
+        }
+
+        setInterval(simulateLiveUpdates, 5000);
+
+        // Add some entrance animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = 'all 0.6s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const pages = ['capture', 'thankyou', 'emails', 'sales', 'checkout', 'members', 'upsells'];
+            const currentPageIndex = pages.findIndex(page => document.getElementById(page).classList.contains('active'));
+            
+            if (e.key === 'ArrowRight' && currentPageIndex < pages.length - 1) {
+                showPage(pages[currentPageIndex + 1]);
+            } else if (e.key === 'ArrowLeft' && currentPageIndex > 0) {
+                showPage(pages[currentPageIndex - 1]);
+            }
+        });
+
+        // Add tooltips to navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.title = 'Use as setas ← → do teclado para navegar';
+        });
+    </script>
+
+    <style>
+        /* Additional animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Enhanced hover effects */
+        .module-card:hover {
+            transform: translateY(-10px) scale(1.02);
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.3);
+        }
+
+        /* Mobile enhancements */
+        @media (max-width: 768px) {
+            .nav-container {
+                overflow-x: auto;
+                padding: 0 20px;
+            }
+            
+            .timer {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .timer-item {
+                min-width: 50px;
+                padding: 10px;
+            }
+            
+            .modules-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success animations */
+        .success-animation {
+            animation: bounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</body>
+</html>
